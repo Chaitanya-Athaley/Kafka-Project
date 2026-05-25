@@ -1,0 +1,39 @@
+spring:
+  kafka:
+    bootstrap-servers: localhost:29092
+    producer:
+      key-serializer: org.apache.kafka.common.serialization.StringSerializer
+      value-serializer: org.springframework.kafka.support.serializer.JsonSerializer
+    consumer:
+      key-deserializer: org.apache.kafka.common.serialization.StringDeserializer
+      value-deserializer: org.springframework.kafka.support.serializer.JsonDeserializer
+      group-id: order-group-test
+      auto-offset-reset: earliest
+      properties:
+        spring.json.trusted.packages: '*'
+
+server:
+  port: 8081
+
+logging:
+  level:
+    root: INFO
+    com.example.kafka: DEBUG
+    org.apache.kafka: WARN
+    kafka: WARN
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,metrics
+
+app:
+  kafka:
+    topics:
+      orders: order-events
+      order-dlq: order-events-dlq
+    consumer:
+      dlq-group-id: order-dlq-group-test
+    producer:
+      send-timeout: 10s
